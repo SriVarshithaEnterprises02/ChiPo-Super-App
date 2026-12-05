@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ChiPo - Move Fast, Shop Smart</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary: #00A859;
+      --primary-dark: #008245;
+      --accent: #FFB800;
+      --bg: #F4F6F9;
+      --card: #FFFFFF;
+      --text: #111827;
+      --muted: #6B7280;
+      --border: #E5E7EB;
+      --danger: #EF4444;
+    }
+    body.dark {
+      --bg: #0F172A;
+      --card: #1E293B;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: #E2E8F0; display: flex; justify-content: center; min-height: 100vh; }
+    .app-shell {
+      width: 100%; max-width: 450px; background: var(--bg); color: var(--text);
+      min-height: 100vh; position: relative; padding-bottom: 80px; box-shadow: 0 0 25px rgba(0,0,0,0.12);
+      overflow-x: hidden;
+    }
+    /* Header */
+    .top-bar {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 100;
+      border-bottom-left-radius: 18px; border-bottom-right-radius: 18px;
+    }
+    .brand-row { display: flex; justify-content: space-between; align-items: center; }
+    .brand-title { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; }
+    .brand-tag { font-size: 11px; opacity: 0.9; font-weight: 500; }
+    .header-actions { display: flex; gap: 10px; align-items: center; }
+    .wallet-pill {
+      background: rgba(255,255,255,0.2); padding: 6px 10px; border-radius: 20px;
+      font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 5px; cursor: pointer;
+    }
+    .icon-btn {
+      width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.2);
+      display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative;
+    }
+    .badge { position: absolute; top: -2px; right: -2px; background: var(--accent); color: #000; font-size: 10px; font-weight: 800; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+    /* Location Selector */
+    .loc-bar {
+      margin-top: 10px; background: rgba(0,0,0,0.18); padding: 8px 12px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: space-between; font-size: 12px; cursor: pointer;
+    }
+    .loc-bar select {
+      background: transparent; border: none; color: #fff; font-weight: 700; font-size: 12px; outline: none; width: 100%;
+    }
+    .loc-bar select option { color: #000; }
+
+    /* Screens */
+    .screen { display: none; padding: 14px; animation: fadeIn 0.2s ease; }
+    .screen.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Search Bar */
+    .search-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px 14px; display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .search-box input { border: none; background: transparent; color: var(--text); width: 100%; font-size: 14px; outline: none; }
+
+    /* Section Headings */
+    .sec-head { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 10px; }
+    .sec-head h3 { font-size: 16px; font-weight: 800; }
+    .sec-head span { font-size: 12px; color: var(--primary); font-weight: 700; cursor: pointer; }
+
+    /* Rides Grid (All 8 Services) */
+    .ride-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .ride-card {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 10px 6px; text-align: center; cursor: pointer; transition: 0.2s;
+    }
+    .ride-card.selected { border-color: var(--primary); background: rgba(0, 168, 89, 0.08); }
+    .ride-card i { font-size: 22px; color: var(--primary); margin-bottom: 6px; display: block; }
+    .ride-card .r-name { font-size: 11px; font-weight: 700; line-height: 1.2; }
+    .ride-card .r-price { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+    /* Map & Booking Box */
+    .booking-card {
+      background: var(--card); border-radius: 16px; padding: 14px; margin-top: 14px;
+      border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .input-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .input-row {
+      display: flex; align-items: center; gap: 10px; background: var(--bg);
+      padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+    }
+    .input-row input, .input-row select { border: none; background: transparent; color: var(--text); width: 100%; font-size: 13px; outline: none; }
+    #map-box {
+      width: 100%; height: 190px; border-radius: 12px; background: #CBD5E1; margin: 10px 0;
+      position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--border);
+    }
+    .live-badge {
+      position: absolute; top: 10px; left: 10px; background: #111827; color: #fff;
+      padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; z-index: 5;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .dot-pulse { width: 8px; height: 8px; background: #22C55E; border-radius: 50%; animation: pulse 1.2s infinite; }
+    @keyframes pulse { 0% { transform: scale(0.9); opacity: 1; } 70% { transform: scale(1.6); opacity: 0; } 100% { transform: scale(0.9); opacity: 0; } }
+
+    .btn-primary {
+      width: 100%; background: var(--primary); color: #fff; border: none; padding: 13px;
+      border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 6px;
+    }
+    .btn-primary:active { transform: scale(0.98); }
+
+    /* Go Places Horizontal Scroll */
+    .h-scroll { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+    .h-scroll::-webkit-scrollbar { display: none; }
+    .place-card {
+      min-width: 140px; background: var(--card); border-radius: 14px; padding: 12px;
+      border: 1px solid var(--border); cursor: pointer;
+    }
+    .place-card i { font-size: 20px; color: var(--accent); margin-bottom: 6px; }
+    .place-card h4 { font-size: 12px; font-weight: 700; }
+
+    /* Promo Banner */
+    .promo-banner {
+      background: linear-gradient(135deg, #111827, #1F2937); color: #fff;
+      border-radius: 16px; padding: 16px; margin: 14px 0; position: relative; overflow: hidden;
+    }
+    .promo-banner h4 { color: var(--accent); font-size: 16px; font-weight: 800; }
+    .promo-banner p { font-size: 12px; margin: 4px 0 10px; opacity: 0.9; }
+    .coupon-tag { background: var(--primary); padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 800; display: inline-block; }
+
+    /* Grocery Sub-tabs & Categories */
+    .pill-tabs { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 12px; scrollbar-width: none; }
+    .pill {
+      padding: 6px 14px; border-radius: 20px; background: var(--card); border: 1px solid var(--border);
+      font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer;
+    }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .cat-card {
+      background: var(--card); border-radius: 14px; padding: 12px 8px; text-align: center;
+      border: 1px solid var(--border); cursor: pointer;
+    }
+    .cat-card i { font-size: 24px; color: var(--primary); margin-bottom: 6px; }
+    .cat-card span { display: block; font-size: 11px; font-weight: 700; }
+
+    .prod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .prod-card {
+      background: var(--card); border-radius: 14px; padding: 12px; border: 1px solid var(--border);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .prod-card .p-cat { font-size: 10px; color: var(--primary); font-weight: 700; }
+    .prod-card h4 { font-size: 13px; font-weight: 700; margin: 4px 0; }
+    .prod-card .p-wt { font-size: 11px; color: var(--muted); }
+    .prod-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+    .add-btn {
+      background: rgba(0, 168, 89, 0.12); color: var(--primary); border: 1px solid var(--primary);
+      padding: 5px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+
+    /* Print Store */
+    .upload-box {
+      border: 2px dashed var(--primary); border-radius: 16px; padding: 20px; text-align: center;
+      background: rgba(0, 168, 89, 0.05); margin-bottom: 14px;
+    }
+
+    /* Profile List */
+    .menu-list { background: var(--card); border-radius: 16px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 14px; }
+    .menu-item {
+      padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); cursor: pointer; font-size: 14px; font-weight: 600;
+    }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-left { display: flex; align-items: center; gap: 12px; }
+    .menu-left i { width: 20px; text-align: center; color: var(--primary); font-size: 16px; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed; bottom: 0; width: 100%; max-width: 450px; background: var(--card);
+      border-top: 1px solid var(--border); display: flex; justify-content: space-around;
+      padding: 10px 0; z-index: 100;
+    }
+    .nav-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer; border: none; background: none;
+    }
+    .nav-btn.active { color: var(--primary); }
+    .nav-btn i { font-size: 18px; }
+
+    /* Modal */
+    .modal {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 200;
+      align-items: flex-end; justify-content: center;
+    }
+    .modal.open { display: flex; }
+    .modal-sheet {
+      background: var(--card); color: var(--text); width: 100%; max-width: 450px;
+      border-top-left-radius: 22px; border-top-right-radius: 22px; padding: 20px;
+      max-height: 85vh; overflow-y: auto;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Top Header -->
+  <div class="top-bar">
+    <div class="brand-row">
+      <div>
+        <div class="brand-title">ChiPo</div>
+        <div class="brand-tag">Move Fast, Shop Smart • NTR District</div>
+      </div>
+      <div class="header-actions">
+        <div class="wallet-pill" onclick="openModal('paymentsModal')">
+          <i class="fa-solid fa-wallet"></i> ₹120
+        </div>
+        <div class="icon-btn" onclick="openModal('cartModal')">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="badge" id="cartBadge">0</span>
+        </div>
+        <div class="icon-btn" onclick="openModal('notifModal')">
+          <i class="fa-solid fa-bell"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- NTR District Village / Mandal Selector -->
+    <div class="loc-bar">
+      <i class="fa-solid fa-location-dot" style="margin-right:8px; color:#FFB800;"></i>
+      <select id="ntrLocationSelect" onchange="updateUserLocation()">
+        <option value="Vemulapalli, Kanchikacherla Mandal">Vemulapalli, Kanchikacherla Mandal (11 mins)</option>
+        <option value="Kanchikacherla Town, NTR Dist">Kanchikacherla Town, NTR Dist (12 mins)</option>
+        <option value="Nandigama Town, NTR Dist">Nandigama Town, NTR Dist (14 mins)</option>
+        <option value="Vijayawada Central, NTR Dist">Vijayawada Central, NTR Dist (10 mins)</option>
+        <option value="Ibrahimpatnam, NTR Dist">Ibrahimpatnam, NTR Dist (12 mins)</option>
+        <option value="Jaggayyapeta, NTR Dist">Jaggayyapeta, NTR Dist (15 mins)</option>
+        <option value="Mylavaram, NTR Dist">Mylavaram, NTR Dist (15 mins)</option>
+        <option value="Tiruvuru, NTR Dist">Tiruvuru, NTR Dist (18 mins)</option>
+        <option value="Veerullapadu, NTR Dist">Veerullapadu, NTR Dist (15 mins)</option>
+        <option value="Chandarlapadu, NTR Dist">Chandarlapadu, NTR Dist (16 mins)</option>
+        <option value="Penuganchiprolu, NTR Dist">Penuganchiprolu, NTR Dist (16 mins)</option>
+        <option value="Vatsavai, NTR Dist">Vatsavai, NTR Dist (16 mins)</option>
+        <option value="G.Konduru, NTR Dist">G.Konduru, NTR Dist (14 mins)</option>
+        <option value="Gampalagudem, NTR Dist">Gampalagudem, NTR Dist (18 mins)</option>
+        <option value="A.Konduru, NTR Dist">A.Konduru, NTR Dist (18 mins)</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- 1. RIDES SCREEN -->
+  <div id="screen-rides" class="screen active">
+    <div class="search-box">
+      <i class="fa-solid fa-magnifying-glass" style="color:var(--primary)"></i>
+      <input type="text" id="destSearch" placeholder="Where do you want to go in NTR District?" />
+    </div>
+
+    <div class="sec-head">
+      <h3>All Ride Services</h3>
+      <span>8 Options</span>
+    </div>
+
+    <!-- All 8 Ride Services from Screenshots -->
+    <div class="ride-grid" id="rideServicesGrid">
+      <div class="ride-card selected" onclick="selectRide(this, 'Shared Auto', 12)">
+        <i class="fa-solid fa-van-shuttle"></i>
+        <div class="r-name">Shared Auto</div>
+        <div class="r-price">₹12/km</div>
+      </div>
+      <div class="ride-card" onclick="selectRide(this, 'Bike', 9)">
+        <i class="fa-solid fa-motorcycle"></i>
+        <div class="r-name">Bike</div>
+        <div class="r-price">₹9/km</div>
+      </div>
+      <div class="ride-card" onclick="selectRide(this, 'Auto', 15)">
+        <i class="fa-solid fa-taxi"></i>
+        <div class="r-name">Auto</div>
+        <div class="r-price">₹15/km</div>
+      </div>
+      <div class="ride-card" onclick="selectRide(this, 'Parcel on Bike', 10)">
+        <i class="fa-solid fa-box-open"></i>
+        <div class="r-name">Parcel on Bike</div>
+        <div class="r-price">₹10/km</div>
+      </div>
+      <div class="ride-card" onclick="selectRide(this, 'Cab Economy', 22)">
+        <i class="fa-solid fa-car"></i>
+        <div class="r-name">Cab Economy</div>
+        <div class="r-price">₹22/km</div>
+      </div>
+      <div class="ride-card" onclick="selectRide(this, 'Bike Lite', 7)">
+        <i class="fa-solid fa-bicycle"></i>
+        <div class="r-name">Bike Lite</div>
+        <div class="r-price">₹7/km</div>
+      </div>
+      <div class="ride-card" onclick="selectRide(this, 'Cab Premium', 30)">
+        <i class="fa-solid fa-car-side"></i>
+        <div class="r-name">Cab Premium</div>
+        <div class="r-price">₹30/km</div>
+      </div>
+      <div class="ride-card" onclick="selectRide(this, 'Travel / Outstation', 18)">
+        <i class="fa-solid fa-suitcase-rolling"></i>
+        <div class="r-name">Travel</div>
+        <div class="r-price">Package</div>
+      </div>
+    </div>
+
+    <!-- Real-Time Google Maps & Live Tracking Card -->
+    <div class="booking-card">
+      <div class="input-group">
+        <div class="input-row">
+          <i class="fa-solid fa-circle-dot" style="color:#22C55E"></i>
+          <input type="text" id="pickupInput" value="Vemulapalli, Kanchikacherla" placeholder="Pickup Village / Landmark" />
+        </div>
+        <div class="input-row">
+          <i class="fa-solid fa-location-pin" style="color:#EF4444"></i>
+          <select id="dropSelect" onchange="calculateRideFare()">
+            <option value="5">Kanchikacherla Bus Stand (5 km)</option>
+            <option value="18">Nandigama Junction (18 km)</option>
+            <option value="32">Vijayawada PN Bus Station (32 km)</option>
+            <option value="34">Vijayawada Railway Junction (34 km)</option>
+            <option value="52">Vijayawada International Airport (52 km)</option>
+            <option value="16">Ibrahimpatnam Ring (16 km)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Google Map Container (Live Tracking Ready) -->
+      <div id="map-box">
+        <div class="live-badge"><span class="dot-pulse"></span> <span id="trackingStatus">Google Maps Live Ready</span></div>
+        <iframe id="gmapFrame" width="100%" height="100%" frameborder="0" style="border:0"
+          src="https://maps.google.com/maps?q=Kanchikacherla,Andhra%20Pradesh&t=&z=13&ie=UTF8&iwloc=&output=embed">
+        </iframe>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin:8px 0;">
+        <div>
+          <div style="font-size:12px; color:var(--muted);">Selected: <strong id="selRideName">Shared Auto</strong></div>
+          <div style="font-size:18px; font-weight:800; color:var(--primary);" id="estFare">Est. Fare: ₹60</div>
+        </div>
+        <button class="add-btn" onclick="openModal('paymentsModal')"><i class="fa-solid fa-qrcode"></i> Pay Mode</button>
+      </div>
+
+      <button class="btn-primary" onclick="bookRideNow()">Book Ride & Start Live Tracking</button>
+    </div>
+
+    <!-- Go Places in NTR District -->
+    <div class="sec-head">
+      <h3>Go Places in NTR District</h3>
+    </div>
+    <div class="h-scroll">
+      <div class="place-card" onclick="quickSetDrop('52', 'Vijayawada International Airport')">
+        <i class="fa-solid fa-plane-departure"></i>
+        <h4>Vijayawada Airport</h4>
+      </div>
+      <div class="place-card" onclick="quickSetDrop('34', 'Vijayawada Junction')">
+        <i class="fa-solid fa-train"></i>
+        <h4>Vijayawada Junction</h4>
+      </div>
+      <div class="place-card" onclick="quickSetDrop('32', 'PN Bus Station')">
+        <i class="fa-solid fa-bus"></i>
+        <h4>PN Bus Station</h4>
+      </div>
+      <div class="place-card" onclick="quickSetDrop('18', 'Nandigama Center')">
+        <i class="fa-solid fa-city"></i>
+        <h4>Nandigama Center</h4>
+      </div>
+    </div>
+
+    <!-- Promo Banner -->
+    <div class="promo-banner">
+      <h4>FIRST RIDE FREE!</h4>
+      <p>Four wheels or two wheels across NTR District villages.</p>
+      <span class="coupon-tag">Use Code: CHIPO100</span>
+    </div>
+  </div>
+
+  <!-- 2. GROCERIES & CATEGORIES SCREEN -->
+  <div id="screen-grocery" class="screen">
+    <div class="search-box">
+      <i class="fa-solid fa-magnifying-glass" style="color:var(--primary)"></i>
+      <input type="text" id="prodSearch" onkeyup="filterProducts()" placeholder='Search "atta, dal, snacks, milk"...' />
+      <i class="fa-solid fa-microphone" style="color:var(--primary); cursor:pointer;" onclick="alert('Voice Search Active!')"></i>
+    </div>
+
+    <!-- Top Quick Tabs -->
+    <div class="pill-tabs">
+      <div class="pill active" onclick="filterCategory('All', this)">All</div>
+      <div class="pill" onclick="filterCategory('Grocery & Kitchen', this)">Grocery & Kitchen</div>
+      <div class="pill" onclick="filterCategory('Snacks & Drinks', this)">Snacks & Drinks</div>
+      <div class="pill" onclick="filterCategory('Beauty & Care', this)">Beauty & Care</div>
+      <div class="pill" onclick="filterCategory('Household', this)">Household</div>
+      <div class="pill" onclick="filterCategory('Spiritual & Lifestyle', this)">Spiritual & Pet</div>
+    </div>
+
+    <!-- Mega Sale Banner -->
+    <div class="promo-banner" style="background: linear-gradient(135deg, #00A859, #065F46);">
+      <h4>HOUSEFULL VILLAGE SALE</h4>
+      <p>Delivery in 11-15 mins • Sri Varshitha Enterprises</p>
+      <span class="coupon-tag" style="background:#FFB800; color:#000;">UP TO 70% OFF</span>
+    </div>
+
+    <!-- All Categories Grid (From Blinkit Screenshots) -->
+    <div class="sec-head">
+      <h3>Shop by Categories</h3>
+      <span onclick="filterCategory('All')">View All</span>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card" onclick="filterCategory('Grocery & Kitchen')"><i class="fa-solid fa-carrot"></i><span>Vegetables & Fruits</span></div>
+      <div class="cat-card" onclick="filterCategory('Grocery & Kitchen')"><i class="fa-solid fa-wheat-awn"></i><span>Atta, Rice & Dal</span></div>
+      <div class="cat-card" onclick="filterCategory('Grocery & Kitchen')"><i class="fa-solid fa-bottle-droplet"></i><span>Oil, Ghee & Masala</span></div>
+      <div class="cat-card" onclick="filterCategory('Grocery & Kitchen')"><i class="fa-solid fa-egg"></i><span>Dairy, Bread & Eggs</span></div>
+      <div class="cat-card" onclick="filterCategory('Snacks & Drinks')"><i class="fa-solid fa-cookie-bite"></i><span>Bakery & Biscuits</span></div>
+      <div class="cat-card" onclick="filterCategory('Snacks & Drinks')"><i class="fa-solid fa-mug-hot"></i><span>Tea, Coffee & Juices</span></div>
+      <div class="cat-card" onclick="filterCategory('Beauty & Care')"><i class="fa-solid fa-pump-soap"></i><span>Bath, Skin & Face</span></div>
+      <div class="cat-card" onclick="filterCategory('Household')"><i class="fa-solid fa-broom"></i><span>Cleaners & Repellents</span></div>
+      <div class="cat-card" onclick="filterCategory('Household')"><i class="fa-solid fa-plug"></i><span>Electronics & Mobile</span></div>
+      <div class="cat-card" onclick="filterCategory('Spiritual & Lifestyle')"><i class="fa-solid fa-om"></i><span>Spiritual & Pooja</span></div>
+      <div class="cat-card" onclick="filterCategory('Spiritual & Lifestyle')"><i class="fa-solid fa-pills"></i><span>Pharma & Wellness</span></div>
+      <div class="cat-card" onclick="filterCategory('Spiritual & Lifestyle')"><i class="fa-solid fa-book"></i><span>Stationery & Books</span></div>
+    </div>
+
+    <!-- Products List -->
+    <div class="sec-head">
+      <h3>Lowest Price Deals</h3>
+      <span onclick="openModal('cartModal')">View Cart</span>
+    </div>
+    <div class="prod-grid" id="productList"></div>
+  </div>
+
+  <!-- 3. PRINT & DIGITAL SERVICES SCREEN (Sri Varshitha Digitals) -->
+  <div id="screen-print" class="screen">
+    <div class="sec-head">
+      <h3>ChiPo Print & Digital Store</h3>
+      <span>16 Mins Delivery</span>
+    </div>
+    <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">Powered by Sri Varshitha Digitals • Secure Document Printing & Online Services</p>
+
+    <div class="upload-box">
+      <i class="fa-solid fa-file-arrow-up" style="font-size:32px; color:var(--primary); margin-bottom:8px;"></i>
+      <h4>Upload Documents to Print</h4>
+      <p style="font-size:12px; color:var(--muted); margin:6px 0;">Starts at ₹3/page • 70 GSM Paper • Single/Double Side</p>
+      <input type="file" id="docUpload" style="display:none;" onchange="handleFileUpload(this)" />
+      <button class="btn-primary" style="width:auto; padding:10px 20px;" onclick="document.getElementById('docUpload').click()">Upload Files (PDF/JPG)</button>
+      <div id="uploadStatus" style="font-size:12px; color:var(--primary); font-weight:700; margin-top:8px;"></div>
+    </div>
+
+    <div class="sec-head">
+      <h3>Digital & MeeSeva / Online Services</h3>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card" onclick="addToCart('Aadhaar Update / Print', 50)"><i class="fa-solid fa-id-card"></i><span>Aadhaar Services</span></div>
+      <div class="cat-card" onclick="addToCart('Driving Licence Slot/Print', 150)"><i class="fa-solid fa-address-card"></i><span>Driving Licence</span></div>
+      <div class="cat-card" onclick="addToCart('Job Application Online', 100)"><i class="fa-solid fa-briefcase"></i><span>Job Applications</span></div>
+      <div class="cat-card" onclick="addToCart('PVC Card Printing (CR80)', 60)"><i class="fa-solid fa-credit-card"></i><span>PVC Card Print</span></div>
+      <div class="cat-card" onclick="addToCart('Devotional Aarti Print', 19)"><i class="fa-solid fa-hands-praying"></i><span>Aartis & Posters</span></div>
+      <div class="cat-card" onclick="addToCart('Flex Banner Design', 250)"><i class="fa-solid fa-image"></i><span>Flex & Photo Edit</span></div>
+    </div>
+  </div>
+
+  <!-- 4. PROFILE & SETTINGS SCREEN -->
+  <div id="screen-profile" class="screen">
+    <div class="booking-card" style="display:flex; justify-content:space-between; align-items:center; margin-top:0;">
+      <div>
+        <h3 style="font-size:18px;">Jeevasekhar Uppelli</h3>
+        <div style="font-size:13px; color:var(--muted);">+91 6309864145 • Vemulapalli</div>
+        <div style="font-size:12px; color:#F59E0B; font-weight:700; margin-top:4px;"><i class="fa-solid fa-star"></i> 4.81 Customer Rating</div>
+      </div>
+      <button class="add-btn" onclick="toggleDarkMode()"><i class="fa-solid fa-moon"></i> Theme</button>
+    </div>
+
+    <div class="menu-list" style="margin-top:14px;">
+      <div class="menu-item" onclick="openModal('historyModal')">
+        <div class="menu-left"><i class="fa-solid fa-clock-rotate-left"></i> My Rides & Orders</div>
+        <i class="fa-solid fa-chevron-right" style="color:var(--muted)"></i>
+      </div>
+      <div class="menu-item" onclick="openModal('paymentsModal')">
+        <div class="menu-left"><i class="fa-solid fa-indian-rupee-sign"></i> Payments & UPI (PhonePe, GPay, SBI)</div>
+        <i class="fa-solid fa-chevron-right" style="color:var(--muted)"></i>
+      </div>
+      <div class="menu-item" onclick="openModal('safetyModal')">
+        <div class="menu-left"><i class="fa-solid fa-shield-halved"></i> Safety Toolkit & Trusted Contacts</div>
+        <i class="fa-solid fa-chevron-right" style="color:var(--muted)"></i>
+      </div>
+      <div class="menu-item" onclick="openModal('helpModal')">
+        <div class="menu-left"><i class="fa-solid fa-headset"></i> Help & Support Tickets</div>
+        <i class="fa-solid fa-chevron-right" style="color:var(--muted)"></i>
+      </div>
+      <div class="menu-item" onclick="alert('Refer friends in NTR District & earn ₹50 ChiPo Coins!')">
+        <div class="menu-left"><i class="fa-solid fa-gift"></i> Refer & Earn (Get ₹50)</div>
+        <i class="fa-solid fa-chevron-right" style="color:var(--muted)"></i>
+      </div>
+      <div class="menu-item" onclick="alert('Power Pass: Zero delivery & convenience fee!')">
+        <div class="menu-left"><i class="fa-solid fa-ticket"></i> Power Pass & ChiPo Coins</div>
+        <i class="fa-solid fa-chevron-right" style="color:var(--muted)"></i>
+      </div>
+      <div class="menu-item" onclick="alert('Saved Addresses: Home (Vemulapalli), Shop (Kanchikacherla)')">
+        <div class="menu-left"><i class="fa-solid fa-address-book"></i> Address Book, Wishlist & GST</div>
+        <i class="fa-solid fa-chevron-right" style="color:var(--muted)"></i>
+      </div>
+      <div class="menu-item" onclick="openModal('settingsModal')">
+        <div class="menu-left"><i class="fa-solid fa-gear"></i> Settings & Beta Program</div>
+        <i class="fa-solid fa-chevron-right" style="color:var(--muted)"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('rides', this)"><i class="fa-solid fa-motorcycle"></i>Ride</button>
+    <button class="nav-btn" onclick="switchTab('grocery', this)"><i class="fa-solid fa-basket-shopping"></i>Groceries</button>
+    <button class="nav-btn" onclick="switchTab('print', this)"><i class="fa-solid fa-print"></i>Print & Digital</button>
+    <button class="nav-btn" onclick="switchTab('profile', this)"><i class="fa-solid fa-user"></i>Profile</button>
+  </div>
+</div>
+
+<!-- MODALS -->
+<!-- Payments Modal -->
+<div class="modal" id="paymentsModal" onclick="closeModalOnBg(event, 'paymentsModal')">
+  <div class="modal-sheet">
+    <div class="modal-head"><h3>Payments & Wallets</h3><i class="fa-solid fa-xmark" onclick="closeModal('paymentsModal')"></i></div>
+    <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">Wallets</p>
+    <div class="menu-list">
+      <div class="menu-item"><div class="menu-left"><i class="fa-solid fa-wallet"></i> ChiPo Wallet (₹120.0)</div><span>Active</span></div>
+      <div class="menu-item"><div class="menu-left"><i class="fa-brands fa-amazon-pay"></i> AmazonPay</div><span style="color:var(--primary)">LINK</span></div>
+    </div>
+    <p style="font-size:12px; color:var(--muted); margin:10px 0;">Pay by any UPI App</p>
+    <div class="menu-list">
+      <div class="menu-item" onclick="selectPay('PhonePe')"><div class="menu-left"><i class="fa-solid fa-mobile-screen"></i> PhonePe</div><i class="fa-solid fa-circle-check" style="color:var(--primary)"></i></div>
+      <div class="menu-item" onclick="selectPay('GPay')"><div class="menu-left"><i class="fa-brands fa-google-pay"></i> GPay</div></div>
+      <div class="menu-item" onclick="selectPay('SBI YONO UPI')"><div class="menu-left"><i class="fa-solid fa-building-columns"></i> SBI YONO UPI</div></div>
+      <div class="menu-item" onclick="selectPay('IndSmart')"><div class="menu-left"><i class="fa-solid fa-landmark"></i> IndSmart (Indian Bank)</div></div>
+      <div class="menu-item" onclick="selectPay('super.money / Navi / Paytm')"><div class="menu-left"><i class="fa-solid fa-qrcode"></i> super.money / Navi / Paytm</div></div>
+    </div>
+    <p style="font-size:12px; color:var(--muted); margin:10px 0;">Pay Later & Others</p>
+    <div class="menu-list">
+      <div class="menu-item" onclick="selectPay('Pay at Drop (QR Scan)')"><div class="menu-left"><i class="fa-solid fa-qrcode"></i> Pay at Drop (Scan QR after ride)</div></div>
+      <div class="menu-item" onclick="selectPay('Cash')"><div class="menu-left"><i class="fa-solid fa-money-bill-wave"></i> Cash</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Safety Modal -->
+<div class="modal" id="safetyModal" onclick="closeModalOnBg(event, 'safetyModal')">
+  <div class="modal-sheet">
+    <div class="modal-head"><h3>24x7 Safety Toolkit</h3><i class="fa-solid fa-xmark" onclick="closeModal('safetyModal')"></i></div>
+    <div class="menu-list">
+      <div class="menu-item" onclick="alert('Live Trip Link Copied to Share!')"><div class="menu-left"><i class="fa-solid fa-location-crosshairs"></i> Share Live Location</div><span style="color:var(--primary)">Share</span></div>
+      <div class="menu-item"><div class="menu-left"><i class="fa-solid fa-user-shield"></i> Proactive Safety Checks</div><span>24x7 ON</span></div>
+      <div class="menu-item" onclick="alert('Trusted Contact Added!')"><div class="menu-left"><i class="fa-solid fa-phone-volume"></i> Trusted Contacts (1-Tap Alert)</div><span>+ Add</span></div>
+      <div class="menu-item" onclick="alert('Calling 112 Emergency...')"><div class="menu-left"><i class="fa-solid fa-triangle-exclamation" style="color:var(--danger)"></i> Emergency SOS (112)</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- History Modal -->
+<div class="modal" id="historyModal" onclick="closeModalOnBg(event, 'historyModal')">
+  <div class="modal-sheet">
+    <div class="modal-head"><h3>Ride & Order History</h3><i class="fa-solid fa-xmark" onclick="closeModal('historyModal')"></i></div>
+    <div class="menu-list" id="historyList">
+      <div class="menu-item"><div><strong>Bike • Kanchikacherla</strong><div style="font-size:11px; color:var(--muted)">Today • ₹45 • Completed</div></div><span style="color:var(--primary)">₹45</span></div>
+      <div class="menu-item"><div><strong>Groceries • Sri Varshitha</strong><div style="font-size:11px; color:var(--muted)">Yesterday • ₹320 • Delivered</div></div><span style="color:var(--primary)">₹320</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Help Modal -->
+<div class="modal" id="helpModal" onclick="closeModalOnBg(event, 'helpModal')">
+  <div class="modal-sheet">
+    <div class="modal-head"><h3>Help & Tickets</h3><i class="fa-solid fa-xmark" onclick="closeModal('helpModal')"></i></div>
+    <div class="menu-list">
+      <div class="menu-item" onclick="alert('Ticket Raised!')"><div class="menu-left"><i class="fa-solid fa-receipt"></i> Ride Fare Related Issues</div></div>
+      <div class="menu-item" onclick="alert('Ticket Raised!')"><div class="menu-left"><i class="fa-solid fa-helmet-safety"></i> Captain & Vehicle Issues</div></div>
+      <div class="menu-item" onclick="alert('Ticket Raised!')"><div class="menu-left"><i class="fa-solid fa-wallet"></i> Pass & Payment Issues</div></div>
+      <div class="menu-item" onclick="alert('Ticket Raised!')"><div class="menu-left"><i class="fa-solid fa-box"></i> Parcel & Grocery Delivery Issues</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Settings Modal -->
+<div class="modal" id="settingsModal" onclick="closeModalOnBg(event, 'settingsModal')">
+  <div class="modal-sheet">
+    <div class="modal-head"><h3>Settings</h3><i class="fa-solid fa-xmark" onclick="closeModal('settingsModal')"></i></div>
+    <div class="menu-list">
+      <div class="menu-item"><div class="menu-left"><i class="fa-solid fa-heart"></i> Favourite Locations</div></div>
+      <div class="menu-item"><div class="menu-left"><i class="fa-solid fa-mobile"></i> App Shortcuts</div></div>
+      <div class="menu-item"><div class="menu-left"><i class="fa-solid fa-flask"></i> Subscribe to Beta</div><span>v1.0.0</span></div>
+      <div class="menu-item"><div class="menu-left"><i class="fa-solid fa-right-from-bracket" style="color:var(--danger)"></i> Logout</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Cart Modal -->
+<div class="modal" id="cartModal" onclick="closeModalOnBg(event, 'cartModal')">
+  <div class="modal-sheet">
+    <div class="modal-head"><h3>Your ChiPo Cart</h3><i class="fa-solid fa-xmark" onclick="closeModal('cartModal')"></i></div>
+    <div id="cartItemsList" style="margin-bottom:12px;">Your cart is empty.</div>
+    <div style="display:flex; justify-content:space-between; font-weight:800; font-size:16px; margin:10px 0;">
+      <span>Total Payable:</span>
+      <span id="cartTotal">₹0</span>
+    </div>
+    <button class="btn-primary" onclick="placeOrder()">Place Order (WhatsApp / Live)</button>
+  </div>
+</div>
+
+<!-- Notifications Modal -->
+<div class="modal" id="notifModal" onclick="closeModalOnBg(event, 'notifModal')">
+  <div class="modal-sheet">
+    <div class="modal-head"><h3>Notifications</h3><i class="fa-solid fa-xmark" onclick="closeModal('notifModal')"></i></div>
+    <p style="font-size:13px;">Welcome to <strong>ChiPo</strong>! Now serving all villages across NTR District, Andhra Pradesh.</p>
+  </div>
+</div>
+
+<script>
+  // State
+  let selectedRideType = 'Shared Auto';
+  let ratePerKm = 12;
+  let cart = [];
+
+  const products = [
+    { name: 'Sona Masoori Rice (5kg)', cat: 'Grocery & Kitchen', wt: '5 kg', price: 280 },
+    { name: 'Freedom Sunflower Oil', cat: 'Grocery & Kitchen', wt: '1 L', price: 135 },
+    { name: 'Farm Fresh Milk Packet', cat: 'Grocery & Kitchen', wt: '500 ml', price: 30 },
+    { name: 'Fresh Tomatoes & Onions Combo', cat: 'Grocery & Kitchen', wt: '2 kg', price: 75 },
+    { name: 'Lays & Kurkure Party Pack', cat: 'Snacks & Drinks', wt: '4 Packs', price: 80 },
+    { name: 'Thums Up / Sprite Bottle', cat: 'Snacks & Drinks', wt: '1.25 L', price: 65 },
+    { name: 'Pond\'s Super Light Gel', cat: 'Beauty & Care', wt: '73 g', price: 149 },
+    { name: 'Surf Excel Matic Liquid', cat: 'Household', wt: '1 L', price: 195 },
+    { name: 'Pooja Agarbatti & Camphor Pack', cat: 'Spiritual & Lifestyle', wt: '1 Set', price: 55 },
+    { name: 'Paracetamol & First Aid Kit', cat: 'Spiritual & Lifestyle', wt: '1 Box', price: 90 }
+  ];
+
+  // Render Products
+  function renderProducts(list) {
+    const container = document.getElementById('productList');
+    container.innerHTML = list.map(p => `
+      <div class="prod-card">
+        <div>
+          <span class="p-cat">${p.cat}</span>
+          <h4>${p.name}</h4>
+          <div class="p-wt">${p.wt}</div>
+        </div>
+        <div class="prod-bottom">
+          <strong>₹${p.price}</strong>
+          <button class="add-btn" onclick="addToCart('${p.name.replace(/'/g, "\\'")}', ${p.price})">ADD +</button>
+        </div>
+      </div>
+    `).join('');
+  }
+  renderProducts(products);
+
+  function filterCategory(cat, el) {
+    if (el) {
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+    }
+    if (cat === 'All') renderProducts(products);
+    else renderProducts(products.filter(p => p.cat === cat));
+  }
+
+  function filterProducts() {
+    const q = document.getElementById('prodSearch').value.toLowerCase();
+    renderProducts(products.filter(p => p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q)));
+  }
+
+  // Navigation
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen-' + tab).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // Location & Google Maps Update
+  function updateUserLocation() {
+    const loc = document.getElementById('ntrLocationSelect').value;
+    document.getElementById('pickupInput').value = loc;
+    const query = encodeURIComponent(loc + ', Andhra Pradesh');
+    document.getElementById('gmapFrame').src = `https://maps.google.com/maps?q=${query}&t=&z=13&ie=UTF8&iwloc=&output=embed`;
+  }
+
+  // Ride Selection & Fare Calc
+  function selectRide(el, name, rate) {
+    document.querySelectorAll('.ride-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedRideType = name;
+    ratePerKm = rate;
+    document.getElementById('selRideName').innerText = name;
+    calculateRideFare();
+  }
+
+  function calculateRideFare() {
+    const km = parseInt(document.getElementById('dropSelect').value);
+    const fare = km * ratePerKm;
+    document.getElementById('estFare').innerText = `Est. Fare: ₹${fare}`;
+  }
+
+  function quickSetDrop(km, placeName) {
+    document.getElementById('dropSelect').value = km;
+    calculateRideFare();
+    const query = encodeURIComponent(placeName + ', Andhra Pradesh');
+    document.getElementById('gmapFrame').src = `https://maps.google.com/maps?q=${query}&t=&z=13&ie=UTF8&iwloc=&output=embed`;
+  }
+
+  function bookRideNow() {
+    const pickup = document.getElementById('pickupInput').value;
+    const dropSelect = document.getElementById('dropSelect');
+    const dropText = dropSelect.options[dropSelect.selectedIndex].text;
+    const fare = document.getElementById('estFare').innerText;
+
+    document.getElementById('trackingStatus').innerText = `LIVE: Captain Assigned (${selectedRideType})`;
+    
+    const hist = document.getElementById('historyList');
+    hist.innerHTML = `<div class="menu-item"><div><strong>${selectedRideType} • ${dropText}</strong><div style="font-size:11px; color:var(--muted)">Just Now • ${fare} • Live</div></div><span style="color:var(--primary)">Active</span></div>` + hist.innerHTML;
+
+    alert(`Ride Booked!\nService: ${selectedRideType}\nFrom: ${pickup}\nTo: ${dropText}\n${fare}\nLive tracking started on map!`);
+  }
+
+  // Cart & Orders
+  function addToCart(name, price) {
+    cart.push({ name, price });
+    updateCartUI();
+  }
+
+  function updateCartUI() {
+    document.getElementById('cartBadge').innerText = cart.length;
+    const list = document.getElementById('cartItemsList');
+    if (cart.length === 0) {
+      list.innerHTML = 'Your cart is empty.';
+      document.getElementById('cartTotal').innerText = '₹0';
+      return;
+    }
+    let total = 0;
+    list.innerHTML = cart.map((item, idx) => {
+      total += item.price;
+      return `<div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border);">
+        <span>${item.name}</span>
+        <strong>₹${item.price} <i class="fa-solid fa-trash" style="color:var(--danger); margin-left:8px; cursor:pointer;" onclick="removeCart(${idx})"></i></strong>
+      </div>`;
+    }).join('');
+    document.getElementById('cartTotal').innerText = '₹' + total;
+  }
+
+  function removeCart(idx) {
+    cart.splice(idx, 1);
+    updateCartUI();
+  }
+
+  function placeOrder() {
+    if (cart.length === 0) return alert('Please add items to cart first!');
+    const loc = document.getElementById('ntrLocationSelect').value;
+    const itemsText = cart.map(i => `${i.name} (₹${i.price})`).join(', ');
+    const total = document.getElementById('cartTotal').innerText;
+    const msg = encodeURIComponent(`Hello ChiPo (Sri Varshitha Enterprises)!\nNew Order:\nItems: ${itemsText}\nTotal: ${total}\nDelivery Address: ${loc}`);
+    window.open(`https://wa.me/916309864145?text=${msg}`, '_blank');
+    cart = [];
+    updateCartUI();
+    closeModal('cartModal');
+  }
+
+  // Print File Upload
+  function handleFileUpload(input) {
+    if (input.files && input.files[0]) {
+      const fileName = input.files[0].name;
+      document.getElementById('uploadStatus').innerText = `Selected: ${fileName} (Ready to Print)`;
+      addToCart(`Print Job: ${fileName}`, 15);
+    }
+  }
+
+  // Modals & Theme
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+  function closeModalOnBg(e, id) { if (e.target.id === id) closeModal(id); }
+  function selectPay(mode) { alert(`Payment Method Selected: ${mode}`); closeModal('paymentsModal'); }
+  function toggleDarkMode() { document.body.classList.toggle('dark'); }
+</script>
+
+</body>
+</html>
