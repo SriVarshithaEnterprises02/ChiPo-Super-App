@@ -1,4 +1,32 @@
-<!DOCTYPE html>
+<!DOCTYPE html><script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAuTw6BPMSVcm3GWcecHem_KJvCL_nAxE0",
+    authDomain: "chipo-super-app.firebaseapp.com",
+    databaseURL: "https://chipo-super-app-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "chipo-super-app",
+    storageBucket: "chipo-super-app.firebasestorage.app",
+    messagingSenderId: "452766412567",
+    appId: "1:452766412567:web:eb20bc0763a90a9b9d5152",
+    measurementId: "G-MSTJ45NB79"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  window.saveToFirebase = async (data) => {
+    try {
+      await addDoc(collection(db, "chipo_orders"), { ...data, createdAt: serverTimestamp() });
+    } catch (e) {
+      console.error(e);
+    }
+  };
+</script>
+</body>
+</html>
+
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
