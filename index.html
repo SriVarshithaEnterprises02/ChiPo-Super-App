@@ -1,32 +1,4 @@
-<!DOCTYPE html><script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyAuTw6BPMSVcm3GWcecHem_KJvCL_nAxE0",
-    authDomain: "chipo-super-app.firebaseapp.com",
-    databaseURL: "https://chipo-super-app-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "chipo-super-app",
-    storageBucket: "chipo-super-app.firebasestorage.app",
-    messagingSenderId: "452766412567",
-    appId: "1:452766412567:web:eb20bc0763a90a9b9d5152",
-    measurementId: "G-MSTJ45NB79"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-
-  window.saveToFirebase = async (data) => {
-    try {
-      await addDoc(collection(db, "chipo_orders"), { ...data, createdAt: serverTimestamp() });
-    } catch (e) {
-      console.error(e);
-    }
-  };
-</script>
-</body>
-</html>
-
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -88,10 +60,6 @@
     .place-card { min-width: 135px; background: var(--card); border-radius: 14px; padding: 12px; border: 1px solid var(--border); cursor: pointer; }
     .place-card i { font-size: 20px; color: var(--accent); margin-bottom: 6px; }
     .place-card h4 { font-size: 12px; font-weight: 700; }
-    .promo-banner { background: linear-gradient(135deg, #111827, #1F2937); color: #fff; border-radius: 16px; padding: 16px; margin: 14px 0; }
-    .promo-banner h4 { color: var(--accent); font-size: 16px; font-weight: 800; }
-    .promo-banner p { font-size: 12px; margin: 4px 0 10px; opacity: 0.9; }
-    .coupon-tag { background: var(--primary); padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 800; display: inline-block; }
     .pill-tabs { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 12px; scrollbar-width: none; }
     .pill { padding: 6px 14px; border-radius: 20px; background: var(--card); border: 1px solid var(--border); font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
     .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
@@ -127,7 +95,7 @@
   </style>
 </head>
 <body>
-<div class="app-shell">
+  <div class="app-shell">
   <div class="top-bar">
     <div class="brand-row">
       <div><div class="brand-title">ChiPo</div><div class="brand-tag">Move Fast, Shop Smart • NTR District</div></div>
@@ -162,6 +130,7 @@
       </select>
     </div>
   </div>
+
   <!-- 1. RIDES SCREEN -->
   <div id="screen-rides" class="screen active">
     <div class="sec-head" style="margin-top:0;"><h3>Ride & Parcel Services</h3><span>Auto • Bike • Parcel</span></div>
@@ -233,6 +202,7 @@
       <div class="place-card" onclick="quickSetDrop(52, 'Vijayawada Airport')"><i class="fa-solid fa-plane-departure"></i><h4>Airport</h4></div>
     </div>
   </div>
+
   <!-- 2. GROCERIES SCREEN -->
   <div id="screen-grocery" class="screen">
     <div class="search-box"><i class="fa-solid fa-magnifying-glass" style="color:var(--primary)"></i><input type="text" id="prodSearch" onkeyup="filterProducts()" placeholder='Search "atta, dal, snacks, milk"...' /></div>
@@ -246,6 +216,7 @@
     <div class="sec-head"><h3>Sri Varshitha Grocery Store</h3><span onclick="openModal('cartModal')">View Cart</span></div>
     <div class="prod-grid" id="productList"></div>
   </div>
+
   <!-- 3. PRINT & DIGITAL SCREEN -->
   <div id="screen-print" class="screen">
     <div class="sec-head"><h3>ChiPo Print & Digital Store</h3><span>16 Mins Delivery</span></div>
@@ -263,6 +234,7 @@
       <div class="cat-card" onclick="addToCart('Job Application Online', 100)"><i class="fa-solid fa-briefcase"></i><span>Job Applications</span></div>
     </div>
   </div>
+
   <!-- 4. PROFILE SCREEN -->
   <div id="screen-profile" class="screen">
     <div class="booking-card" style="display:flex; justify-content:space-between; align-items:center; margin-top:0;">
@@ -275,19 +247,21 @@
       <div class="menu-item" onclick="openModal('safetyModal')"><div class="menu-left"><i class="fa-solid fa-shield-halved"></i> Safety & SOS</div><i class="fa-solid fa-chevron-right"></i></div>
     </div>
   </div>
+
   <div class="bottom-nav">
     <button class="nav-btn active" onclick="switchTab('rides', this)"><i class="fa-solid fa-motorcycle"></i>Ride</button>
     <button class="nav-btn" onclick="switchTab('grocery', this)"><i class="fa-solid fa-basket-shopping"></i>Groceries</button>
     <button class="nav-btn" onclick="switchTab('print', this)"><i class="fa-solid fa-print"></i>Print & Digital</button>
     <button class="nav-btn" onclick="switchTab('profile', this)"><i class="fa-solid fa-user"></i>Profile</button>
   </div>
-</div>
-<!-- MODALS -->
+  </div>
+  <!-- MODALS -->
 <div class="modal" id="paymentsModal" onclick="closeModalOnBg(event, 'paymentsModal')"><div class="modal-sheet"><div class="modal-head"><h3>Payments</h3><i class="fa-solid fa-xmark" onclick="closeModal('paymentsModal')"></i></div><div class="menu-list"><div class="menu-item" onclick="selectPay('PhonePe / UPI')"><div class="menu-left"><i class="fa-solid fa-mobile-screen"></i> PhonePe / GPay / UPI</div></div><div class="menu-item" onclick="selectPay('Cash')"><div class="menu-left"><i class="fa-solid fa-money-bill-wave"></i> Cash</div></div></div></div></div>
 <div class="modal" id="safetyModal" onclick="closeModalOnBg(event, 'safetyModal')"><div class="modal-sheet"><div class="modal-head"><h3>Safety Toolkit</h3><i class="fa-solid fa-xmark" onclick="closeModal('safetyModal')"></i></div><div class="menu-list"><div class="menu-item" onclick="alert('Calling 112...')"><div class="menu-left"><i class="fa-solid fa-triangle-exclamation" style="color:var(--danger)"></i> Emergency SOS (112)</div></div></div></div></div>
 <div class="modal" id="historyModal" onclick="closeModalOnBg(event, 'historyModal')"><div class="modal-sheet"><div class="modal-head"><h3>History</h3><i class="fa-solid fa-xmark" onclick="closeModal('historyModal')"></i></div><div class="menu-list" id="historyList"><div class="menu-item"><div><strong>Welcome to ChiPo</strong></div></div></div></div></div>
 <div class="modal" id="cartModal" onclick="closeModalOnBg(event, 'cartModal')"><div class="modal-sheet"><div class="modal-head"><h3>Your Cart</h3><i class="fa-solid fa-xmark" onclick="closeModal('cartModal')"></i></div><div class="input-row" style="margin-bottom:10px;"><i class="fa-solid fa-phone" style="color:var(--primary)"></i><input type="tel" id="cartPhone" placeholder="Mobile Number" maxlength="10" inputmode="numeric" /></div><div id="cartItemsList" style="margin-bottom:12px;">Your cart is empty.</div><div style="display:flex; justify-content:space-between; font-weight:800; font-size:16px; margin:10px 0;"><span>Total:</span><span id="cartTotal">₹0</span></div><button class="btn-primary" id="placeOrderBtn" onclick="placeOrder()">Place Live Order</button></div></div>
 <div class="modal" id="notifModal" onclick="closeModalOnBg(event, 'notifModal')"><div class="modal-sheet"><div class="modal-head"><h3>Notifications</h3><i class="fa-solid fa-xmark" onclick="closeModal('notifModal')"></i></div><p style="font-size:13px;">Serving all villages across NTR District!</p></div></div>
+
 <script>
   let selectedRideType = 'Shared Auto', ratePerKm = 12, currentFare = 60, selectedPaymentMode = 'Cash', cart = [];
   const products = [
@@ -350,79 +324,25 @@
   function selectPay(mode) { selectedPaymentMode = mode; alert(`Payment Selected: ${mode}`); closeModal('paymentsModal'); }
   function toggleDarkMode() { document.body.classList.toggle('dark'); }
 </script>
+
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-  <script>
-  let selectedRideType = 'Shared Auto', ratePerKm = 12, currentFare = 60, selectedPaymentMode = 'Cash', cart = [];
-  const products = [
-    { name: 'Sona Masoori Rice (5kg)', cat: 'Grocery & Kitchen', wt: '5 kg', price: 280 },
-    { name: 'Freedom Sunflower Oil', cat: 'Grocery & Kitchen', wt: '1 L', price: 135 },
-    { name: 'Farm Fresh Milk Packet', cat: 'Grocery & Kitchen', wt: '500 ml', price: 30 },
-    { name: 'Fresh Tomatoes & Onions', cat: 'Grocery & Kitchen', wt: '2 kg', price: 75 },
-    { name: 'Lays & Kurkure Pack', cat: 'Snacks & Drinks', wt: '4 Packs', price: 80 },
-    { name: 'Thums Up Bottle', cat: 'Snacks & Drinks', wt: '1.25 L', price: 65 },
-    { name: 'Pond\'s Face Gel', cat: 'Beauty & Care', wt: '73 g', price: 149 },
-    { name: 'Surf Excel Liquid', cat: 'Household', wt: '1 L', price: 195 }
-  ];
-  function renderProducts(list) { document.getElementById('productList').innerHTML = list.map(p => `<div class="prod-card"><div><span class="p-cat">${p.cat}</span><h4>${p.name}</h4><div class="p-wt">${p.wt}</div></div><div class="prod-bottom"><strong>₹${p.price}</strong><button class="add-btn" onclick="addToCart('${p.name.replace(/'/g, "\\'")}', ${p.price})">ADD +</button></div></div>`).join(''); }
-  renderProducts(products);
-  function filterCategory(cat, el) { if (el) { document.querySelectorAll('.pill').forEach(p => p.classList.remove('active')); el.classList.add('active'); } renderProducts(cat === 'All' ? products : products.filter(p => p.cat === cat)); }
-  function filterProducts() { const q = document.getElementById('prodSearch').value.toLowerCase(); renderProducts(products.filter(p => p.name.toLowerCase().includes(q))); }
-  function switchTab(tab, btn) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); document.getElementById('screen-' + tab).classList.add('active'); document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
-  function updateUserLocation() { const loc = document.getElementById('ntrLocationSelect').value; document.getElementById('pickupInput').value = loc; document.getElementById('gmapFrame').src = `https://maps.google.com/maps?q=${encodeURIComponent(loc + ', Andhra Pradesh')}&t=&z=13&ie=UTF8&iwloc=&output=embed`; }
-  function selectRide(el, name, rate) { document.querySelectorAll('.ride-card').forEach(c => c.classList.remove('selected')); el.classList.add('selected'); selectedRideType = name; ratePerKm = rate; document.getElementById('selRideName').innerText = name; calculateRideFare(); }
-  function updateDropMap() {
-    const val = document.getElementById('dropInput').value;
-    const match = val.match(/\((\d+)\s*km\)/i);
-    if (match) document.getElementById('manualKm').value = match[1];
-    calculateRideFare();
-    if (val) document.getElementById('gmapFrame').src = `https://maps.google.com/maps?q=${encodeURIComponent(val + ', NTR District, Andhra Pradesh')}&t=&z=13&ie=UTF8&iwloc=&output=embed`;
-  }
-  function calculateRideFare() { const km = parseFloat(document.getElementById('manualKm').value) || 1; currentFare = Math.round(km * ratePerKm); document.getElementById('estFare').innerText = `Est. Fare: ₹${currentFare}`; }
-  function quickSetDrop(km, place) { document.getElementById('dropInput').value = `${place} (${km} km)`; document.getElementById('manualKm').value = km; calculateRideFare(); document.getElementById('gmapFrame').src = `https://maps.google.com/maps?q=${encodeURIComponent(place + ', Andhra Pradesh')}&t=&z=13&ie=UTF8&iwloc=&output=embed`; }
-  async function bookRideNow() {
-    const pickup = document.getElementById('pickupInput').value, dropText = document.getElementById('dropInput').value || 'NTR District Destination';
-    const customerName = document.getElementById('riderName').value || 'Customer', customerPhone = document.getElementById('riderPhone').value || '6309864145', orderId = 'CHP-' + Math.floor(100 + Math.random() * 900);
-    document.getElementById('bookRideBtn').innerText = 'Sending Live...';
-    if (window.saveToFirebase) await window.saveToFirebase({ id: orderId, type: 'RIDE', badge: 'ride', customer: customerName, phone: customerPhone, info: `${selectedRideType} • ${pickup} to ${dropText} (${selectedPaymentMode})`, amount: currentFare, status: 'Pending' });
-    document.getElementById('trackingStatus').innerText = `LIVE: Captain Assigned (${selectedRideType})`; document.getElementById('bookRideBtn').innerText = 'Book Ride & Send Live';
-    document.getElementById('historyList').innerHTML = `<div class="menu-item"><div><strong>${selectedRideType} • ${dropText}</strong><div style="font-size:11px; color:var(--muted)">Just Now • ₹${currentFare}</div></div><span style="color:var(--primary)">Sent Live</span></div>` + document.getElementById('historyList').innerHTML;
-    alert(`Ride Booked! Order #${orderId} • Fare: ₹${currentFare}`);
-  }
-  function addToCart(name, price) { cart.push({ name, price }); updateCartUI(); }
-  function updateCartUI() {
-    document.getElementById('cartBadge').innerText = cart.length;
-    const list = document.getElementById('cartItemsList');
-    if (cart.length === 0) { list.innerHTML = 'Your cart is empty.'; document.getElementById('cartTotal').innerText = '₹0'; return; }
-    let total = 0; list.innerHTML = cart.map((item, i) => { total += item.price; return `<div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border);"><span>${item.name}</span><strong>₹${item.price} <i class="fa-solid fa-trash" style="color:var(--danger); margin-left:8px;" onclick="removeCart(${i})"></i></strong></div>`; }).join('');
-    document.getElementById('cartTotal').innerText = '₹' + total;
-  }
-  function removeCart(i) { cart.splice(i, 1); updateCartUI(); }
-  async function placeOrder() {
-    if (cart.length === 0) return alert('Cart is empty!');
-    const loc = document.getElementById('ntrLocationSelect').value, phone = document.getElementById('cartPhone').value || '6309864145';
-    const itemsText = cart.map(i => `${i.name} (₹${i.price})`).join(', '), totalAmount = cart.reduce((s, i) => s + i.price, 0);
-    const isPrint = cart.some(i => i.name.includes('Print') || i.name.includes('Aadhaar') || i.name.includes('PVC')), orderId = 'CHP-' + Math.floor(100 + Math.random() * 900);
-    if (window.saveToFirebase) await window.saveToFirebase({ id: orderId, type: isPrint ? 'PRINT' : 'GROCERY', badge: isPrint ? 'print' : '', customer: 'App Customer', phone, info: `${itemsText} | Address: ${loc}`, amount: totalAmount, status: 'Pending' });
-    window.open(`https://wa.me/916309864145?text=${encodeURIComponent(`Hello ChiPo!\nOrder #${orderId}:\nItems: ${itemsText}\nTotal: ₹${totalAmount}\nAddress: ${loc}`)}`, '_blank');
-    cart = []; updateCartUI(); closeModal('cartModal');
-  }
-  function handleFileUpload(input) { if (input.files && input.files[0]) { document.getElementById('uploadStatus').innerText = `Selected: ${input.files[0].name}`; addToCart(`Print Job: ${input.files[0].name}`, 15); } }
-  function openModal(id) { document.getElementById(id).classList.add('open'); }
-  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-  function closeModalOnBg(e, id) { if (e.target.id === id) closeModal(id); }
-  function selectPay(mode) { selectedPaymentMode = mode; alert(`Payment Selected: ${mode}`); closeModal('paymentsModal'); }
-  function toggleDarkMode() { document.body.classList.toggle('dark'); }
-</script>
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-  const firebaseConfig = { apiKey: "AIzaSyAuTw6BPMSVcm3GWcecHem_KJvCL_nAxE0", authDomain: "chipo-super-app.firebaseapp.com", databaseURL: "https://chipo-super-app-default-rtdb.asia-southeast1.firebasedatabase.app", projectId: "chipo-super-app", storageBucket: "chipo-super-app.firebasestorage.app", messagingSenderId: "452766412567", appId: "1:452766412567:web:eb20bc0763a90a9b9d5152", measurementId: "G-MSTJ45NB79" };
-  const app = initializeApp(firebaseConfig); const db = getFirestore(app);
-  window.saveToFirebase = async (data) => { try { await addDoc(collection(db, "chipo_orders"), { ...data, createdAt: serverTimestamp() }); } catch (e) { console.error(e); } };
+  const firebaseConfig = {
+    apiKey: "AIzaSyAuTw6BPMSVcm3GWcecHem_KJvCL_nAxE0",
+    authDomain: "chipo-super-app.firebaseapp.com",
+    databaseURL: "https://chipo-super-app-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "chipo-super-app",
+    storageBucket: "chipo-super-app.firebasestorage.app",
+    messagingSenderId: "452766412567",
+    appId: "1:452766412567:web:eb20bc0763a90a9b9d5152",
+    measurementId: "G-MSTJ45NB79"
+  };
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  window.saveToFirebase = async (data) => {
+    try { await addDoc(collection(db, "chipo_orders"), { ...data, createdAt: serverTimestamp() }); } catch (e) { console.error(e); }
+  };
 </script>
 </body>
 </html>
-
-  const firebaseConfig = { apiKey: "AIzaSyAuTw6BPMSVcm3GWcecHem_KJvCL_nAxE0", authDomain: "chipo-super-app.firebaseapp.com", databaseURL: "https://chipo-super-app-default-rtdb.asia-southeast1.firebasedataba
