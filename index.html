@@ -19,10 +19,8 @@
     }
     .screen { display: none; min-height: calc(100vh - 95px); }
     .screen.active { display: block; }
-
-    /* Map Hero Area */
     .map-hero { position: relative; width: 100%; height: 340px; background: #E5E7EB; overflow: hidden; }
-    .map-hero iframe { width: 100%; height: 100%; border: 0; pointer-events: auto; }
+    .map-hero iframe { width: 100%; height: 145%; margin-top: -60px; border: 0; pointer-events: none; }
     .pickup-pill-center {
       position: absolute; top: 38%; left: 50%; transform: translate(-50%, -50%);
       background: var(--green); color: #fff; padding: 7px 16px; border-radius: 20px;
@@ -31,40 +29,28 @@
     .pickup-addr-float {
       position: absolute; bottom: 14px; left: 14px; right: 14px; background: #fff;
       padding: 11px 14px; border-radius: 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.12);
-      display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600;
+      display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
     }
     .dot-green { width: 10px; height: 10px; border-radius: 50%; border: 3px solid var(--green); flex-shrink: 0; }
     .dot-red { width: 10px; height: 10px; border-radius: 50%; border: 3px solid #EF4444; flex-shrink: 0; }
-
-    /* Bottom Sheet Home */
-    .home-sheet {
-      background: #fff; border-top-left-radius: 22px; border-top-right-radius: 22px;
-      margin-top: -12px; position: relative; z-index: 10; padding: 14px 16px;
-    }
+    .home-sheet { background: #fff; border-radius: 22px 22px 0 0; margin-top: -12px; position: relative; z-index: 10; padding: 14px 16px; }
     .sheet-handle { width: 36px; height: 4px; background: #CBD5E1; border-radius: 4px; margin: 0 auto 12px; }
     .where-btn {
       width: 100%; background: #F8FAFC; border: 1.5px solid #E2E8F0; border-bottom: 2.5px solid var(--yellow);
       padding: 14px 16px; border-radius: 16px; display: flex; align-items: center; gap: 12px;
       font-size: 16px; font-weight: 700; color: var(--text); cursor: pointer; text-align: left;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
     }
-    .promo-card {
-      margin-top: 16px; background: linear-gradient(120deg, #090D16, #1E293B); color: #fff;
-      border-radius: 18px; padding: 18px; position: relative; overflow: hidden;
-    }
+    .promo-card { margin-top: 16px; background: linear-gradient(120deg, #090D16, #1E293B); color: #fff; border-radius: 18px; padding: 18px; }
     .promo-card h3 { font-size: 20px; font-weight: 800; color: var(--yellow); margin: 4px 0; }
     .promo-card p { font-size: 12px; color: #CBD5E1; margin-bottom: 12px; }
     .promo-footer { display: flex; justify-content: space-between; align-items: center; }
     .promo-code { background: rgba(255,255,255,0.12); padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; }
     .promo-cta { background: #fff; color: #000; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 800; border: none; cursor: pointer; }
-
-    /* Location Search & Ride Select Views */
-    .top-loc-header { padding: 14px 16px; background: #fff; border-bottom: 1px solid var(--border); }
+        .top-loc-header { padding: 14px 16px; background: #fff; border-bottom: 1px solid var(--border); }
     .loc-inputs-box { background: #F8FAFC; border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; margin-top: 10px; }
     .loc-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
     .loc-row input { border: none; background: transparent; width: 100%; font-size: 14px; font-weight: 600; outline: none; }
     .loc-divider { height: 1px; background: var(--border); margin: 4px 0 4px 20px; }
-
     .ride-option-row {
       display: flex; justify-content: space-between; align-items: center; padding: 14px 16px;
       border-radius: 14px; border: 1.5px solid transparent; margin-bottom: 8px; cursor: pointer;
@@ -75,66 +61,30 @@
     .ro-title { font-size: 16px; font-weight: 800; }
     .ro-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .ro-price { font-size: 17px; font-weight: 800; }
-
-    .book-footer {
-      position: sticky; bottom: 0; background: #fff; padding: 12px 16px 20px;
-      border-top: 1px solid var(--border); box-shadow: 0 -4px 15px rgba(0,0,0,0.06);
-    }
+    .book-footer { position: sticky; bottom: 0; background: #fff; padding: 12px 16px 20px; border-top: 1px solid var(--border); box-shadow: 0 -4px 15px rgba(0,0,0,0.06); }
     .pay-offer-bar { display: flex; justify-content: space-between; padding-bottom: 12px; font-size: 14px; font-weight: 700; }
-    .btn-rapido {
-      width: 100%; background: var(--yellow); color: #0F172A; border: none; padding: 15px;
-      border-radius: 28px; font-size: 16px; font-weight: 800; cursor: pointer;
-    }
-
-    /* Live Captain & PIN Screen */
-    .blue-banner {
-      background: linear-gradient(90deg, #1D4ED8, #2563EB); color: #fff;
-      padding: 10px; text-align: center; font-size: 13px; font-weight: 700; border-radius: 12px 12px 0 0;
-    }
+    .btn-rapido { width: 100%; background: var(--yellow); color: #0F172A; border: none; padding: 15px; border-radius: 28px; font-size: 16px; font-weight: 800; cursor: pointer; }
+    .blue-banner { background: linear-gradient(90deg, #1D4ED8, #2563EB); color: #fff; padding: 10px; text-align: center; font-size: 13px; font-weight: 700; border-radius: 12px 12px 0 0; }
     .pin-boxes { display: flex; gap: 6px; }
-    .pin-digit {
-      width: 28px; height: 32px; border: 1.5px solid #CBD5E1; border-radius: 6px;
-      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; background: #F8FAFC;
-    }
-    .captain-card {
-      background: #F8FAFC; border-radius: 16px; padding: 14px; margin: 12px 0; border: 1px solid var(--border);
-    }
-    .never-cancels {
-      background: #F3E8FF; color: #7E22CE; font-size: 11px; font-weight: 800;
-      padding: 3px 10px; border-radius: 12px; display: inline-block; margin-top: 4px;
-    }
-    .msg-bar {
-      background: #fff; border: 1px solid var(--border); border-radius: 24px; padding: 10px 14px;
-      display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 13px; font-weight: 600; color: var(--muted);
-    }
-
-    /* Profile List (Rapido Style) */
-    .profile-row {
-      display: flex; justify-content: space-between; align-items: center; padding: 16px 18px;
-      border-bottom: 1px solid #F1F5F9; font-size: 15px; font-weight: 600; cursor: pointer;
-    }
+    .pin-digit { width: 28px; height: 32px; border: 1.5px solid #CBD5E1; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; background: #F8FAFC; }
+    .captain-card { background: #F8FAFC; border-radius: 16px; padding: 14px; margin: 12px 0; border: 1px solid var(--border); }
+    .never-cancels { background: #F3E8FF; color: #7E22CE; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 12px; display: inline-block; margin-top: 4px; }
+    .msg-bar { background: #fff; border: 1px solid var(--border); border-radius: 24px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; }
+    .profile-row { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; border-bottom: 1px solid #F1F5F9; font-size: 15px; font-weight: 600; cursor: pointer; }
     .profile-row.alt { background: #F8FAFC; }
     .profile-left { display: flex; align-items: center; gap: 14px; }
     .profile-left i { width: 20px; text-align: center; color: #475569; font-size: 17px; }
-
-    /* Bottom Navigation */
-    .bottom-nav {
-      position: fixed; bottom: 0; width: 100%; max-width: 450px; background: #fff;
-      border-top: 1px solid var(--border); display: flex; justify-content: space-around;
-      padding: 10px 0 calc(44px + env(safe-area-inset-bottom)) 0; z-index: 100;
-    }
+    .bottom-nav { position: fixed; bottom: 0; width: 100%; max-width: 450px; background: #fff; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 10px 0 calc(46px + env(safe-area-inset-bottom)) 0; z-index: 100; }
     .nav-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--muted); font-size: 11px; font-weight: 700; border: none; background: none; cursor: pointer; }
     .nav-btn.active { color: #0F172A; }
     .nav-btn i { font-size: 18px; }
-
     .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 200; align-items: flex-end; justify-content: center; }
     .modal.open { display: flex; }
-    .modal-sheet { background: #fff; width: 100%; max-width: 450px; border-radius: 22px 22px 0 0; padding: 20px 20px 48px; max-height: 85vh; overflow-y: auto; }
+    .modal-sheet { background: #fff; width: 100%; max-width: 450px; border-radius: 22px 22px 0 0; padding: 20px 20px 50px; max-height: 85vh; overflow-y: auto; }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-  <!-- SCREEN 1: HOME (RAPIDO STYLE) -->
+<div class="app-shell">
   <div id="screen-home" class="screen active">
     <div class="map-hero">
       <iframe id="homeMap" src="https://maps.google.com/maps?q=Kanchikacherla,Andhra%20Pradesh&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
@@ -144,14 +94,11 @@
         <span id="homePickupText" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Vemulapalli, Kanchikacherla, NTR District...</span>
       </div>
     </div>
-
     <div class="home-sheet">
       <div class="sheet-handle"></div>
       <button class="where-btn" onclick="openStep('step-search')">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <span>Where do you want to go?</span>
+        <i class="fa-solid fa-magnifying-glass"></i><span>Where do you want to go?</span>
       </button>
-
       <div class="promo-card">
         <div style="font-size:12px; font-weight:700; color:#94A3B8;">Auto • Bike • Parcel</div>
         <h3>FIRST RIDE FREE!</h3>
@@ -163,27 +110,18 @@
       </div>
     </div>
   </div>
-
-  <!-- SCREEN 2: SEARCH PICKUP & DROP -->
-  <div id="screen-search" class="screen">
+    <div id="screen-search" class="screen">
     <div class="top-loc-header">
       <div style="display:flex; align-items:center; gap:12px;">
         <i class="fa-solid fa-arrow-left" style="font-size:18px; cursor:pointer;" onclick="openStep('step-home')"></i>
         <h3 style="font-size:17px; font-weight:800;">Drop Location</h3>
       </div>
       <div class="loc-inputs-box">
-        <div class="loc-row">
-          <span class="dot-green"></span>
-          <input type="text" id="pickupInput" value="Vemulapalli, Kanchikacherla" placeholder="Enter Pickup Village / Point" />
-        </div>
+        <div class="loc-row"><span class="dot-green"></span><input type="text" id="pickupInput" value="Vemulapalli, Kanchikacherla" placeholder="Enter Pickup Village / Point" /></div>
         <div class="loc-divider"></div>
-        <div class="loc-row">
-          <span class="dot-red"></span>
-          <input type="text" id="dropInput" placeholder="Where to? (Type any NTR Dist village)" autofocus />
-        </div>
+        <div class="loc-row"><span class="dot-red"></span><input type="text" id="dropInput" placeholder="Where to? (Type any NTR Dist village)" /></div>
       </div>
     </div>
-
     <div style="padding:14px 16px;">
       <div style="font-size:12px; font-weight:800; color:var(--muted); margin-bottom:10px;">POPULAR VILLAGES & HUBS (NTR DISTRICT)</div>
       <div class="profile-row" onclick="selectDropHub('Kanchikacherla Bus Stand', 5)"><div class="profile-left"><i class="fa-solid fa-location-dot"></i><div><div>Kanchikacherla Bus Stand</div><div style="font-size:11px; color:var(--muted)">5 km • Kanchikacherla Mandal</div></div></div></div>
@@ -198,14 +136,12 @@
     </div>
   </div>
 
-  <!-- SCREEN 3: VEHICLE & FARE SELECTION (BIKE, AUTO, PARCEL) -->
   <div id="screen-vehicles" class="screen">
-    <div style="position:relative; height:220px; background:#E2E8F0;">
-      <iframe id="routeMap" width="100%" height="100%" frameborder="0" src="https://maps.google.com/maps?q=Kanchikacherla,Andhra%20Pradesh&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+    <div style="position:relative; height:220px; background:#E2E8F0; overflow:hidden;">
+      <iframe id="routeMap" width="100%" frameborder="0" style="border:0; height:145%; margin-top:-60px; pointer-events:none;" src="https://maps.google.com/maps?q=Kanchikacherla,Andhra%20Pradesh&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
       <button onclick="openStep('step-search')" style="position:absolute; top:14px; left:14px; width:38px; height:38px; border-radius:50%; background:#fff; border:none; box-shadow:0 2px 8px rgba(0,0,0,0.15); cursor:pointer;"><i class="fa-solid fa-arrow-left"></i></button>
       <div style="position:absolute; bottom:12px; right:14px; background:#fff; padding:6px 12px; border-radius:20px; font-size:12px; font-weight:700; box-shadow:0 2px 8px rgba(0,0,0,0.15);" onclick="alert('Stop added!')"><i class="fa-solid fa-plus"></i> Add stop</div>
     </div>
-
     <div style="padding:14px 16px;">
       <div style="display:flex; align-items:center; justify-content:space-between; background:#F8FAFC; padding:8px 12px; border-radius:10px; margin-bottom:12px; font-size:12px;">
         <span>Distance: <strong id="tripKmDisplay">5</strong> km</span>
@@ -214,44 +150,26 @@
           <button onclick="adjustKm(1)" style="padding:2px 8px; border:1px solid #CBD5E1; border-radius:6px; background:#fff;">+</button>
         </div>
       </div>
-
       <div class="ride-option-row selected" onclick="chooseVehicle(this, 'Bike', 9)">
-        <div class="ro-left">
-          <div class="ro-icon"><i class="fa-solid fa-motorcycle"></i></div>
-          <div><div class="ro-title">Bike <span style="font-size:12px; color:var(--muted); font-weight:600;">• 1</span></div><div class="ro-sub">Quick Bike rides • 4 mins away</div></div>
-        </div>
+        <div class="ro-left"><div class="ro-icon"><i class="fa-solid fa-motorcycle"></i></div><div><div class="ro-title">Bike • 1</div><div class="ro-sub">Quick Bike rides • 4 mins away</div></div></div>
         <div class="ro-price" id="fareBike">₹45</div>
       </div>
-
       <div class="ride-option-row" onclick="chooseVehicle(this, 'Shared Auto', 12)">
-        <div class="ro-left">
-          <div class="ro-icon" style="background:#DCFCE7; color:#15803D;"><i class="fa-solid fa-van-shuttle"></i></div>
-          <div><div class="ro-title">Shared Auto</div><div class="ro-sub">Affordable village sharing • 4 mins</div></div>
-        </div>
+        <div class="ro-left"><div class="ro-icon" style="background:#DCFCE7; color:#15803D;"><i class="fa-solid fa-van-shuttle"></i></div><div><div class="ro-title">Shared Auto</div><div class="ro-sub">Affordable village sharing • 4 mins</div></div></div>
         <div class="ro-price" id="fareShared">₹60</div>
       </div>
-
       <div class="ride-option-row" onclick="chooseVehicle(this, 'Auto', 15)">
-        <div class="ro-left">
-          <div class="ro-icon" style="background:#FEF3C7; color:#B45309;"><i class="fa-solid fa-taxi"></i></div>
-          <div><div class="ro-title">Auto</div><div class="ro-sub">Direct doorstep auto • 4 mins</div></div>
-        </div>
+        <div class="ro-left"><div class="ro-icon" style="background:#FEF3C7; color:#B45309;"><i class="fa-solid fa-taxi"></i></div><div><div class="ro-title">Auto</div><div class="ro-sub">Direct doorstep auto • 4 mins</div></div></div>
         <div class="ro-price" id="fareAuto">₹75</div>
       </div>
-
       <div class="ride-option-row" onclick="chooseVehicle(this, 'Parcel', 10)">
-        <div class="ro-left">
-          <div class="ro-icon" style="background:#DBEAFE; color:#1D4ED8;"><i class="fa-solid fa-box-open"></i></div>
-          <div><div class="ro-title">Parcel</div><div class="ro-sub">Send packages on Bike • Fast</div></div>
-        </div>
+        <div class="ro-left"><div class="ro-icon" style="background:#DBEAFE; color:#1D4ED8;"><i class="fa-solid fa-box-open"></i></div><div><div class="ro-title">Parcel</div><div class="ro-sub">Send packages on Bike • Fast</div></div></div>
         <div class="ro-price" id="fareParcel">₹50</div>
       </div>
-
       <div style="margin-top:10px;">
         <input type="tel" id="custPhoneInput" placeholder="Enter Your 10-digit Mobile Number" maxlength="10" inputmode="numeric" style="width:100%; padding:11px 14px; border:1px solid var(--border); border-radius:12px; font-size:14px; outline:none;" />
       </div>
     </div>
-
     <div class="book-footer">
       <div class="pay-offer-bar">
         <span onclick="openModal('payModal')" style="cursor:pointer;"><i class="fa-solid fa-money-bill-wave" style="color:var(--green)"></i> <span id="selectedPayLabel">Cash</span> <i class="fa-solid fa-chevron-right" style="font-size:11px;"></i></span>
@@ -260,29 +178,23 @@
       <button class="btn-rapido" id="mainBookBtn" onclick="confirmBookingLive()">Book Bike</button>
     </div>
   </div>
-    <!-- SCREEN 4: CAPTAIN ON THE WAY & OTP PIN (RAPIDO LIVE SCREEN) -->
-  <div id="screen-live" class="screen">
-    <div style="position:relative; height:240px; background:#E2E8F0;">
-      <iframe id="liveTrackingMap" width="100%" height="100%" frameborder="0" src="https://maps.google.com/maps?q=Kanchikacherla,Andhra%20Pradesh&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+    <div id="screen-live" class="screen">
+    <div style="position:relative; height:240px; background:#E2E8F0; overflow:hidden;">
+      <iframe id="liveTrackingMap" width="100%" frameborder="0" style="border:0; height:145%; margin-top:-60px; pointer-events:none;" src="https://maps.google.com/maps?q=Kanchikacherla,Andhra%20Pradesh&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
       <div style="position:absolute; bottom:12px; right:14px; display:flex; gap:8px;">
         <button onclick="alert('Live Trip Link Copied!')" style="background:#fff; border:none; width:36px; height:36px; border-radius:50%; box-shadow:0 2px 8px rgba(0,0,0,0.15);"><i class="fa-solid fa-share-nodes" style="color:#1D4ED8"></i></button>
         <button onclick="openModal('safetyModal')" style="background:#fff; border:none; padding:0 14px; height:36px; border-radius:20px; font-size:12px; font-weight:700; color:#1D4ED8; box-shadow:0 2px 8px rgba(0,0,0,0.15);"><i class="fa-solid fa-shield-halved"></i> Safety</button>
       </div>
     </div>
-
     <div style="padding:14px 16px;">
       <div class="blue-banner" id="liveBannerText">Walk to your pickup-point</div>
       <div style="background:#fff; border:1px solid var(--border); border-top:none; border-radius:0 0 14px 14px; padding:14px;">
         <div style="font-size:18px; font-weight:800;" id="liveEtaText">Pickup in 1 min</div>
         <div style="font-size:13px; color:var(--muted); margin-top:2px;" id="liveStatusSub">Captain Jeevasekhar on the way</div>
-
         <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px; padding-top:12px; border-top:1px solid #F1F5F9;">
           <span style="font-size:13px; font-weight:700;">Start your order with PIN</span>
-          <div class="pin-boxes" id="otpDigitsBox">
-            <div class="pin-digit">2</div><div class="pin-digit">7</div><div class="pin-digit">2</div><div class="pin-digit">1</div>
-          </div>
+          <div class="pin-boxes" id="otpDigitsBox"><div class="pin-digit">2</div><div class="pin-digit">7</div><div class="pin-digit">2</div><div class="pin-digit">1</div></div>
         </div>
-
         <div class="captain-card">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <div>
@@ -294,52 +206,32 @@
             <div style="width:52px; height:52px; border-radius:50%; background:#FEF08A; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:800; color:#854D0E;">JS</div>
           </div>
           <div class="msg-bar" onclick="window.open('tel:+916309864145')">
-            <i class="fa-solid fa-phone-volume" style="color:var(--green)"></i>
-            <span>Call / Message Jeevasekhar (+91 6309864145)</span>
+            <i class="fa-solid fa-phone-volume" style="color:var(--green)"></i><span>Call / Message Jeevasekhar (+91 6309864145)</span>
           </div>
         </div>
-
         <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
-          <div>
-            <div style="font-size:11px; color:var(--muted);">Pickup From</div>
-            <div style="font-size:13px; font-weight:700;" id="livePickupSummary">Vemulapalli, Kanchikacherla</div>
-          </div>
+          <div><div style="font-size:11px; color:var(--muted);">Pickup From</div><div style="font-size:13px; font-weight:700;" id="livePickupSummary">Vemulapalli, Kanchikacherla</div></div>
           <button onclick="openStep('step-home')" style="padding:8px 14px; border-radius:20px; border:1px solid var(--border); background:#fff; font-size:12px; font-weight:700;">Done / Home</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- SCREEN 5: ALL SERVICES & TRAVEL -->
   <div id="screen-services" class="screen" style="padding:18px 16px;">
     <h2 style="font-size:22px; font-weight:800; margin-bottom:14px;">All Services</h2>
     <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:12px;">
-      <div onclick="quickServiceSelect('Bike', 9)" style="background:#FEF9C3; padding:18px; border-radius:16px; cursor:pointer;">
-        <i class="fa-solid fa-motorcycle" style="font-size:28px; color:#CA8A04; margin-bottom:8px;"></i>
-        <h4>Bike Ride</h4><p style="font-size:12px; color:var(--muted);">Fast solo rides • ₹9/km</p>
-      </div>
-      <div onclick="quickServiceSelect('Shared Auto', 12)" style="background:#DCFCE7; padding:18px; border-radius:16px; cursor:pointer;">
-        <i class="fa-solid fa-van-shuttle" style="font-size:28px; color:#15803D; margin-bottom:8px;"></i>
-        <h4>Shared Auto</h4><p style="font-size:12px; color:var(--muted);">Village sharing • ₹12/km</p>
-      </div>
-      <div onclick="quickServiceSelect('Auto', 15)" style="background:#FEF3C7; padding:18px; border-radius:16px; cursor:pointer;">
-        <i class="fa-solid fa-taxi" style="font-size:28px; color:#B45309; margin-bottom:8px;"></i>
-        <h4>Full Auto</h4><p style="font-size:12px; color:var(--muted);">Private auto • ₹15/km</p>
-      </div>
-      <div onclick="quickServiceSelect('Parcel', 10)" style="background:#DBEAFE; padding:18px; border-radius:16px; cursor:pointer;">
-        <i class="fa-solid fa-box-open" style="font-size:28px; color:#1D4ED8; margin-bottom:8px;"></i>
-        <h4>Parcel Delivery</h4><p style="font-size:12px; color:var(--muted);">Doorstep parcel • ₹10/km</p>
-      </div>
+      <div onclick="quickServiceSelect('Bike', 9)" style="background:#FEF9C3; padding:18px; border-radius:16px; cursor:pointer;"><i class="fa-solid fa-motorcycle" style="font-size:28px; color:#CA8A04; margin-bottom:8px;"></i><h4>Bike Ride</h4><p style="font-size:12px; color:var(--muted);">Fast solo rides • ₹9/km</p></div>
+      <div onclick="quickServiceSelect('Shared Auto', 12)" style="background:#DCFCE7; padding:18px; border-radius:16px; cursor:pointer;"><i class="fa-solid fa-van-shuttle" style="font-size:28px; color:#15803D; margin-bottom:8px;"></i><h4>Shared Auto</h4><p style="font-size:12px; color:var(--muted);">Village sharing • ₹12/km</p></div>
+      <div onclick="quickServiceSelect('Auto', 15)" style="background:#FEF3C7; padding:18px; border-radius:16px; cursor:pointer;"><i class="fa-solid fa-taxi" style="font-size:28px; color:#B45309; margin-bottom:8px;"></i><h4>Full Auto</h4><p style="font-size:12px; color:var(--muted);">Private auto • ₹15/km</p></div>
+      <div onclick="quickServiceSelect('Parcel', 10)" style="background:#DBEAFE; padding:18px; border-radius:16px; cursor:pointer;"><i class="fa-solid fa-box-open" style="font-size:28px; color:#1D4ED8; margin-bottom:8px;"></i><h4>Parcel Delivery</h4><p style="font-size:12px; color:var(--muted);">Doorstep parcel • ₹10/km</p></div>
     </div>
   </div>
 
-  <!-- SCREEN 6: PROFILE (EXACT RAPIDO LIST) -->
   <div id="screen-profile" class="screen">
     <div style="padding:18px 16px 10px;">
       <h2 style="font-size:22px; font-weight:800;">Profile</h2>
-      <div style="margin-top:12px; background:#fff; border:1px solid var(--border); border-radius:14px; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; box-shadow:0 2px 8px rgba(0,0,0,0.04);">
-        <span style="font-weight:800; font-size:15px;"><i class="fa-solid fa-star" style="color:#FACC15; margin-right:8px;"></i> 4.81 My Rating</span>
-        <i class="fa-solid fa-chevron-right" style="color:var(--muted)"></i>
+      <div style="margin-top:12px; background:#fff; border:1px solid var(--border); border-radius:14px; padding:14px 16px; display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-weight:800; font-size:15px;"><i class="fa-solid fa-star" style="color:#FACC15; margin-right:8px;"></i> 4.81 My Rating</span><i class="fa-solid fa-chevron-right" style="color:var(--muted)"></i>
       </div>
     </div>
     <div>
@@ -357,7 +249,6 @@
     </div>
   </div>
 
-  <!-- BOTTOM NAVIGATION (EXACT RAPIDO TABS) -->
   <div class="bottom-nav">
     <button class="nav-btn active" id="nav-home" onclick="switchNav('home', this)"><i class="fa-solid fa-house"></i>Ride</button>
     <button class="nav-btn" id="nav-services" onclick="switchNav('services', this)"><i class="fa-solid fa-paper-plane"></i>All Services</button>
@@ -365,8 +256,6 @@
     <button class="nav-btn" id="nav-profile" onclick="switchNav('profile', this)"><i class="fa-solid fa-user"></i>Profile</button>
   </div>
 </div>
-
-<!-- MODALS -->
 <div class="modal" id="payModal" onclick="if(event.target.id==='payModal')closeModal('payModal')">
   <div class="modal-sheet">
     <h3 style="margin-bottom:14px;">Select Payment Mode</h3>
@@ -395,31 +284,31 @@
     document.getElementById('screen-' + tab).classList.add('active');
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
+    if (tab !== 'home') history.pushState({ nav: tab }, "", "#" + tab);
   }
-  function openStep(stepId) {
+  function openStep(stepId, isBack = false) {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     const map = { 'step-home': 'screen-home', 'step-search': 'screen-search', 'step-vehicles': 'screen-vehicles', 'step-live': 'screen-live' };
     document.getElementById(map[stepId]).classList.add('active');
+    if (!isBack && stepId !== 'step-home') history.pushState({ step: stepId }, "", "#" + stepId);
   }
+  window.addEventListener('popstate', function(event) {
+    if (event.state && event.state.step) openStep(event.state.step, true);
+    else if (event.state && event.state.nav) switchNav(event.state.nav, document.getElementById('nav-' + event.state.nav));
+    else openStep('step-home', true);
+  });
   function selectDropHub(place, km) {
     document.getElementById('dropInput').value = place;
-    tripKm = km;
-    updateAllFares();
-    openStep('step-vehicles');
+    tripKm = km; updateAllFares(); openStep('step-vehicles');
     document.getElementById('routeMap').src = `https://maps.google.com/maps?q=${encodeURIComponent(place + ', Andhra Pradesh')}&t=&z=13&ie=UTF8&iwloc=&output=embed`;
   }
   function confirmCustomDrop() {
     const dest = document.getElementById('dropInput').value;
     if (!dest) return alert('Please enter drop village or destination!');
-    tripKm = 8;
-    updateAllFares();
-    openStep('step-vehicles');
+    tripKm = 8; updateAllFares(); openStep('step-vehicles');
     document.getElementById('routeMap').src = `https://maps.google.com/maps?q=${encodeURIComponent(dest + ', NTR District, Andhra Pradesh')}&t=&z=13&ie=UTF8&iwloc=&output=embed`;
   }
-  function adjustKm(delta) {
-    tripKm = Math.max(1, tripKm + delta);
-    updateAllFares();
-  }
+  function adjustKm(delta) { tripKm = Math.max(1, tripKm + delta); updateAllFares(); }
   function updateAllFares() {
     document.getElementById('tripKmDisplay').innerText = tripKm;
     document.getElementById('fareBike').innerText = '₹' + (tripKm * 9);
@@ -429,9 +318,7 @@
   }
   function chooseVehicle(el, name, rate) {
     document.querySelectorAll('.ride-option-row').forEach(r => r.classList.remove('selected'));
-    el.classList.add('selected');
-    selectedVehicle = name;
-    ratePerKm = rate;
+    el.classList.add('selected'); selectedVehicle = name; ratePerKm = rate;
     document.getElementById('mainBookBtn').innerText = 'Book ' + name;
   }
   function quickServiceSelect(name, rate) {
@@ -446,7 +333,6 @@
     const totalFare = tripKm * ratePerKm;
     const otp = Math.floor(1000 + Math.random() * 9000).toString();
     const orderId = 'CHP-' + Math.floor(100 + Math.random() * 900);
-
     document.getElementById('mainBookBtn').innerText = 'Booking...';
     if (window.saveToFirebase) {
       await window.saveToFirebase({
